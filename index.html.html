@@ -1,0 +1,237 @@
+<html lang="zh-CN"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Musang Gym - RM10 试课预约</title>
+    <!-- Tailwind CSS v3 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- 统一的 Tailwind 配置 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#FFFFFF', // 白色
+                        secondary: '#0A0A0A', // 深黑色
+                        dark: '#121212', // 稍浅的黑色用于卡片背景
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 0 0 10px rgba(57, 255, 20, 0.5);
+            }
+            .border-glow {
+                box-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+            }
+            .bg-noise {
+                background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+            }
+        }
+    </style>
+</head>
+<body class="bg-secondary text-white min-h-screen flex flex-col items-center justify-center p-4 bg-noise">
+    <!-- Logo -->
+    <div class="absolute top-6 left-6 flex items-center">
+        <img src="https://p11-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/2bb1bec56d7a49a9a253d8aa9e87d3c2.jpg~tplv-a9rns2rl98-24:720:720.jpg?lk3s=8e244e95&amp;rcl=20260328170031D23ADF010AC07A16E084&amp;rrcfp=8a172a1a&amp;x-expires=1775293231&amp;x-signature=8LuI1F2HfjTcSCE8K7xYt90G3Uo%3D" alt="Musang Gym Logo" class="h-12">
+    </div>
+
+    <!-- 主容器 -->
+    <div class="w-full max-w-md">
+        <!-- 界面1：资料采集 -->
+        <div id="registration-form" class="bg-dark rounded-lg p-8 border border-white/30 border-glow transform transition-all duration-500">
+            <h1 class="text-3xl font-bold mb-2 flex items-center">
+                <span class="mr-2 text-white animate-pulse-slow">⚡</span> RM10 TRIAL OFFER
+            </h1>
+            
+            <div class="mb-6">
+                <p class="text-white mb-1">* 首次团课体验优惠：只需 RM10！</p>
+                <p class="text-sm text-gray-400">Tawaran Sesi Trial Pertama: Hanya RM10!</p>
+            </div>
+
+            <form id="trial-form" class="space-y-4">
+                <div>
+                    <label for="name" class="block text-sm font-medium mb-1 text-white">Nama <span class="text-xs text-gray-400">/ 姓名</span></label>
+                    <input type="text" id="name" name="name" placeholder="Name / 姓名" required="" class="w-full px-4 py-2 bg-secondary border border-gray-700 rounded focus:outline-none focus:ring-2 focus:ring-white focus:border-transparent text-white placeholder-gray-500 transition-all duration-300">
+                </div>
+
+                <div>
+                    <label for="phone" class="block text-sm font-medium mb-1 text-white">No. Telefon <span class="text-xs text-gray-400">/ WhatsApp 号码</span></label>
+                    <input type="tel" id="phone" name="phone" placeholder="WhatsApp Number / 电话号码" required="" class="w-full px-4 py-2 bg-secondary border border-gray-700 rounded focus:outline-none focus:ring-2 focus:ring-white focus:border-transparent text-white placeholder-gray-500 transition-all duration-300">
+                </div>
+
+                <div>
+                    <label for="goal" class="block text-sm font-medium mb-1 text-white">Matlamat <span class="text-xs text-gray-400">/ 目标</span></label>
+                    <select id="goal" name="goal" required="" class="w-full px-4 py-2 bg-secondary border border-gray-700 rounded focus:outline-none focus:ring-2 focus:ring-white focus:border-transparent text-white transition-all duration-300 appearance-none">
+                        <option value="" disabled="" selected="">Sila pilih <span class="text-gray-400">/ 请选择</span></option>
+                        <option value="Bakar Lemak 减脂">Bakar Lemak <span class="text-gray-400">减脂</span></option>
+                        <option value="Bina Kekuatan 增肌">Bina Kekuatan <span class="text-gray-400">增肌</span></option>
+                    </select>
+                    <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-500">
+                        <i class="fa fa-chevron-down text-xs"></i>
+                    </div>
+                </div>
+
+                <button type="submit" id="submit-btn" class="w-full py-3 bg-white text-secondary font-bold rounded hover:bg-white/90 hover:translate-y-[-2px] transition-all duration-300 shadow-lg shadow-white/20 active:translate-y-0">
+                    Claim RM10 Offer / 立即领取
+                </button>
+            </form>
+        </div>
+
+        <!-- 界面2：成功反馈 -->
+        <div id="success-message" class="bg-dark rounded-lg p-8 border border-white/30 border-glow transform transition-all duration-500 hidden">
+            <div class="text-center mb-6">
+                <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary/20 mb-4">
+                    <i class="fa fa-check text-3xl text-white"></i>
+                </div>
+                <h2 class="text-3xl font-bold mb-1">Selesai! <span class="text-sm text-gray-400">/ 完成！</span></h2>
+                <p class="text-sm text-gray-400">3天内有效</p>
+            </div>
+
+            <div class="bg-secondary/50 rounded-lg p-4 mb-6">
+                <p class="text-white mb-2">Screenshot page ini dan klik butang di bawah untuk tempah masa.</p>
+                <p class="text-xs text-gray-400">截图此页面，点击下方按钮发给教练即可预约。</p>
+                
+                <div class="mt-4 p-3 bg-secondary rounded border border-gray-700">
+                    <p class="text-xs text-gray-500 mb-1">Maklumat Tempahan <span class="text-gray-600">/ 预约信息</span></p>
+                    <div id="booking-info" class="text-sm">
+                        <p><span class="text-gray-400">Nama <span class="text-xs text-gray-600">/ 姓名</span>:</span> <span id="booked-name" class="text-white">-</span></p>
+                        <p><span class="text-gray-400">Telefon <span class="text-xs text-gray-600">/ 电话</span>:</span> <span id="booked-phone" class="text-white">-</span></p>
+                        <p><span class="text-gray-400">Matlamat <span class="text-xs text-gray-600">/ 目标</span>:</span> <span id="booked-goal" class="text-white">-</span></p>
+                        <p><span class="text-gray-400">Masa Isian <span class="text-xs text-gray-600">/ 填写时间</span>:</span> <span id="registration-time" class="text-white">-</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <a href="https://wa.me/60105538339" target="_blank" class="block w-full py-3 bg-white text-secondary font-bold rounded hover:bg-white/90 hover:translate-y-[-2px] transition-all duration-300 shadow-lg shadow-white/20 active:translate-y-0 text-center">
+                <i class="fa fa-whatsapp mr-2"></i> WhatsApp Coach Sekarang
+            </a>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <div class="absolute bottom-4 text-xs text-gray-600 text-center w-full">
+        <p>© 2025 Musang Gym. All rights reserved.</p>
+    </div>
+
+    <script>
+        // 表单提交处理
+        document.getElementById('trial-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // 获取表单数据
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const goal = document.getElementById('goal').value;
+            
+            // 获取当前时间
+            const now = new Date();
+            const formattedTime = now.toLocaleString('ms-MY', { 
+                day: '2-digit', 
+                month: '2-digit', 
+                year: 'numeric', 
+                hour: '2-digit', 
+                minute: '2-digit' 
+            });
+            
+            // 填充预约信息
+            document.getElementById('booked-name').textContent = name;
+            document.getElementById('booked-phone').textContent = phone;
+            document.getElementById('booked-goal').textContent = goal;
+            document.getElementById('registration-time').textContent = formattedTime;
+            
+            // 切换界面
+            document.getElementById('registration-form').classList.add('opacity-0', 'scale-95');
+            setTimeout(() => {
+                document.getElementById('registration-form').classList.add('hidden');
+                document.getElementById('success-message').classList.remove('hidden');
+                setTimeout(() => {
+                    document.getElementById('success-message').classList.remove('opacity-0', 'scale-95');
+                }, 50);
+            }, 300);
+            
+            // WhatsApp链接已简化，无需动态更新
+            // 用户点击按钮将直接打开WhatsApp与教练对话
+        });
+        
+        // 添加表单输入动画效果
+        const inputs = document.querySelectorAll('input, select');
+        inputs.forEach(input => {
+            input.addEventListener('focus', function() {
+                this.parentElement.classList.add('scale-[1.02]');
+            });
+            
+            input.addEventListener('blur', function() {
+                this.parentElement.classList.remove('scale-[1.02]');
+            });
+        });
+        
+        // 添加按钮点击效果
+        const buttons = document.querySelectorAll('button, a');
+        buttons.forEach(button => {
+            button.addEventListener('click', function(e) {
+                // 创建涟漪效果
+                const ripple = document.createElement('span');
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                const x = e.clientX - rect.left - size / 2;
+                const y = e.clientY - rect.top - size / 2;
+                
+                ripple.style.width = ripple.style.height = `${size}px`;
+                ripple.style.left = `${x}px`;
+                ripple.style.top = `${y}px`;
+                ripple.classList.add('ripple');
+                
+                this.appendChild(ripple);
+                
+                setTimeout(() => {
+                    ripple.remove();
+                }, 600);
+            });
+        });
+    </script>
+    
+    <style>
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(57, 255, 20, 0.3);
+            transform: scale(0);
+            animation: ripple-animation 0.6s linear;
+            pointer-events: none;
+        }
+        
+        @keyframes ripple-animation {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+        
+        button, a {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        select {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
+            background-position: right 0.5rem center;
+            background-repeat: no-repeat;
+            background-size: 1.5em 1.5em;
+            padding-right: 2.5rem;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+    </style>
+
+</body></html>
